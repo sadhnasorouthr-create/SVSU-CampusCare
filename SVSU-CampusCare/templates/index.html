@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CampusCare</title>
+<meta name="theme-color" content="#172B55">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="{{ url_for('static', filename='icon-192.png') }}">
+<link rel="apple-touch-icon" href="{{ url_for('static', filename='icon-192.png') }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=7">
+</head>
+<body>
+<div id="auth" class="hero" hidden>
+  <div class="hero-bg" aria-hidden="true"></div>
+  <svg class="wave wave-l" viewBox="0 0 520 190" preserveAspectRatio="none" aria-hidden="true"><path d="M0 190V70C70 20 190 30 300 110c80 58 150 70 220 80z" fill="#1d4ed8" fill-opacity=".85"/><path d="M0 190V120C90 80 200 110 290 160c60 30 120 30 230 30z" fill="#2455a4" fill-opacity=".7"/></svg>
+  <svg class="wave wave-r" viewBox="0 0 420 170" preserveAspectRatio="none" aria-hidden="true"><path d="M420 0V170H120C220 150 300 70 420 0z" fill="#f36b21" fill-opacity=".85"/><path d="M420 50V170H230C300 140 360 100 420 50z" fill="#ffb52e" fill-opacity=".8"/></svg>
+  <header class="hero-top">
+    <div class="brand"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.42 10.92a1 1 0 0 0-.02-1.84L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.84l8.57 3.91a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg><span>Campus<b>Care</b></span></div>
+    <div class="tools"><button class="tool t-lang" aria-label="Language">हिं</button><button class="tool t-theme" aria-label="Theme"></button></div>
+  </header>
+  <div class="hero-in">
+    <div class="uni"><i class="dot-live"></i>Shri Vishwakarma Skill University</div>
+    <h1>Campus<span>Care</span></h1>
+    <svg class="swoosh" viewBox="0 0 300 18" aria-hidden="true"><path d="M4 12C70 3 190 1 296 9" fill="none" stroke="#f36b21" stroke-width="4" stroke-linecap="round"/></svg>
+    <p data-i18n>Report campus problems, track progress, and connect for a better campus experience.</p>
+    <div class="chips">
+      <i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg><span data-i18n>Photo evidence</span></i>
+      <i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span data-i18n>Track your issues</span></i>
+      <i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg><span data-i18n>Get updates</span></i>
+    </div>
+    <div id="loc-note" class="loc-note" hidden></div>
+    <div id="roles" class="roles">
+      <button class="role" data-role="student">
+        <span class="r-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.42 10.92a1 1 0 0 0-.02-1.84L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.84l8.57 3.91a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg></span>
+        <span class="r-txt"><b data-i18n>Student</b><span data-i18n>Report and track issues</span></span>
+        <span class="r-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+      </button>
+      <button class="role" data-role="admin">
+        <span class="r-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></span>
+        <span class="r-txt"><b data-i18n>Admin</b><span data-i18n>Review and resolve issues</span></span>
+        <span class="r-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+      </button>
+      <button class="role" data-role="staff">
+        <span class="r-ico" data-icon="building"></span>
+        <span class="r-txt"><b data-i18n>Department staff</b><span data-i18n>Coordinator, HOD and DN</span></span>
+        <span class="r-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+      </button>
+    </div>
+    <form class="auth-card" id="auth-form" hidden>
+      <button type="button" class="link" id="back" data-i18n>Back</button>
+      <h2 id="auth-title"></h2>
+      <p class="sub" id="auth-sub"></p>
+      <label id="name-wrap" hidden><span data-i18n>Full name</span><input id="a-name" autocomplete="name" maxlength="60"></label>
+      <label><span data-i18n>Email</span><input id="a-email" type="email" autocomplete="email" required></label>
+      <label><span data-i18n>Password</span><input id="a-pw" type="password" autocomplete="current-password" required></label>
+      <button class="btn primary" id="auth-go">Log in</button>
+      <p class="msg" id="auth-msg" role="alert"></p>
+      <p class="switch" id="sw-row"><span id="sw-text"></span> <button type="button" id="sw-btn" class="link"></button></p>
+      <p class="demo" id="demo" data-staff="{{ '1' if demo_staff else '' }}" hidden></p>
+    </form>
+  </div>
+</div>
+
+<div id="app" hidden>
+  <header class="topbar" id="topbar">
+    <button class="logo" id="home" aria-label="CampusCare home"><img src="{{ url_for('static', filename='SVSUniv_Logo.png') }}" alt="" width="38" height="38"><span>Campus<b>Care</b></span></button>
+    <nav id="nav" aria-label="Main">
+      <button data-tab="queue" data-roles="staff" hidden><span data-icon="inbox"></span><span data-i18n>My queue</span></button>
+      <button data-tab="browse" data-roles="student admin"><span data-icon="list"></span><span data-i18n>Issues</span></button>
+      <button data-tab="report" data-roles="student"><span data-icon="plus"></span><span data-i18n>Report issue</span></button>
+      <button data-tab="mine" data-roles="student"><span data-icon="user"></span><span data-i18n>My issues</span></button>
+      <button data-tab="manage" data-roles="admin" hidden><span data-icon="manage"></span><span data-i18n>Manage issues</span></button>
+      <button data-tab="insights" data-roles="admin" hidden><span data-icon="chart"></span><span data-i18n>Insights</span></button>
+      <button data-tab="settings" data-roles="admin" hidden><span data-icon="settings"></span><span data-i18n>Escalation settings</span></button>
+      <button data-tab="qr" data-roles="admin" hidden><span data-icon="qr"></span><span data-i18n>QR codes</span></button>
+    </nav>
+    <div class="top-tools">
+      <button class="tool" id="bell" aria-label="Notifications"><span data-icon="bell"></span><span class="dot" id="bell-n" hidden></span></button>
+      <button class="tool t-lang" aria-label="Language">हिं</button><button class="tool t-theme" aria-label="Theme"></button>
+      <div class="profile"><span class="avatar" id="avatar"></span><span class="who"><b id="u-name"></b><small id="u-role"></small></span></div>
+      <button class="tool" id="logout" aria-label="Log out" title="Log out"><span data-icon="logout"></span></button>
+      <button class="tool" id="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span data-icon="menu"></span></button>
+    </div>
+    <div class="notif" id="notif" hidden><header><b data-i18n>Notifications</b><button class="link" id="notif-read" data-i18n>Mark all read</button></header><ul id="notif-list"></ul></div>
+  </header>
+  <main>
+    <div id="offline" class="offline" hidden data-i18n>You are offline. Showing what was loaded earlier.</div>
+
+    <section id="browse" hidden>
+      <div class="page-head"><div><h1 data-i18n>Campus issues</h1><p data-i18n>Back an issue that affects you, or follow its progress.</p></div></div>
+      <div class="toolbar">
+        <label class="search"><span data-icon="search"></span><input id="q" type="search" placeholder="Search issues or enter a ticket ID" data-i18n-ph aria-label="Search by title or ticket ID"></label>
+        <select id="fc" aria-label="Category"><option value="" data-i18n>All categories</option>{% for v in categories %}<option value="{{v}}" data-i18n>{{v}}</option>{% endfor %}</select>
+        <select id="fs" aria-label="Status"><option value="" data-i18n>All statuses</option>{% for v in statuses %}<option value="{{v}}" data-i18n>{{v}}</option>{% endfor %}</select>
+        <select id="fo" aria-label="Sort"><option value="priority" data-i18n>Most urgent</option><option value="votes" data-i18n>Most voted</option><option value="new" data-i18n>Newest</option></select>
+      </div>
+      <details class="overview" id="overview"><summary><span data-icon="chart"></span><b data-i18n>Campus overview</b><span class="chev" data-icon="down"></span></summary>
+        <div id="top"></div><div class="kpis seven" id="stats"></div>
+        <div class="charts"><div class="card chart"><h3 data-i18n>Campus hotspots</h3><div id="map"></div></div>
+          <div class="card chart"><h3 data-i18n>Issues by category</h3><div id="chart"></div></div>
+          <div class="card chart wide"><h3 data-i18n>Top reporters</h3><div id="me-badges"></div><ol class="lb" id="lb"></ol></div></div>
+      </details>
+      <p class="count" id="count" aria-live="polite"></p>
+      <div id="list" class="issue-grid"></div>
+      <button class="btn more" id="more" hidden data-i18n>Load more</button>
+    </section>
+
+    <section id="report" hidden>
+      <div class="page-head"><div><h1 data-i18n>Report an issue</h1><p data-i18n>Tell us what is wrong. It goes straight to the right department.</p></div></div>
+      <div id="success" class="card success" hidden role="status"></div>
+      <div id="report-body" class="report-grid">
+        <form id="report-form" class="card form" novalidate>
+          <div class="field wide"><label for="r-title"><span data-i18n>Issue title</span> *</label><input id="r-title" maxlength="80" required><small class="field-err"></small></div>
+          <div id="suggest" class="suggest wide"></div>
+          <div id="dupes" class="dupes wide"></div>
+          <div class="field wide"><label for="r-desc"><span data-i18n>Detailed description</span> *</label><textarea id="r-desc" rows="5" maxlength="1000" required></textarea><small class="field-err"></small></div>
+          <div class="field"><label for="r-cat"><span data-i18n>Category</span> *</label><select id="r-cat">{% for v in categories %}<option value="{{v}}" data-i18n>{{v}}</option>{% endfor %}</select><small class="field-err"></small></div>
+          <div class="field"><label for="r-loc"><span data-i18n>Campus location</span> *</label><input id="r-loc" list="locs" maxlength="80" required placeholder="e.g. Hostel B, 2nd floor" data-i18n-ph><datalist id="locs">{% for l in locations %}<option value="{{l}}">{% endfor %}</datalist><small class="field-err"></small></div>
+          <div class="field wide"><span class="lbl" data-i18n>Attach a photo (optional)</span>
+            <label class="drop" id="drop" for="r-photo"><span data-icon="upload"></span><b data-i18n>Drop a photo here or tap to choose</b><small data-i18n>PNG, JPG, GIF or WebP up to 3 MB</small></label>
+            <input id="r-photo" class="vh" type="file" accept="image/png,image/jpeg,image/gif,image/webp">
+            <div class="prevbox" id="r-prevbox" hidden><img id="r-prev" alt="Preview"><span id="r-file"></span><button type="button" class="btn sm" id="r-remove" data-i18n>Remove photo</button></div>
+            <small class="field-err"></small></div>
+          <label class="switchline wide"><input type="checkbox" id="r-anon"><span><b data-i18n>Report anonymously</b><small data-i18n>Your name is hidden from everyone, including other students.</small></span></label>
+          <div class="upload wide" id="upload" hidden><div><i></i></div><span></span></div>
+          <p id="r-msg" class="msg wide" role="status"></p>
+          <button class="btn primary wide" id="r-go" data-i18n>Submit issue</button>
+        </form>
+        <aside class="card how"><h3 data-i18n>How it works</h3><ol><li data-i18n>The department coordinator has a fixed time to respond.</li><li data-i18n>With no response, it moves to the HOD and then to DN.</li><li data-i18n>You are notified at every important step.</li></ol></aside>
+      </div>
+    </section>
+
+    <section id="mine" hidden>
+      <div class="page-head"><div><h1 data-i18n>My issues</h1><p data-i18n>Track all the issues you have submitted.</p></div>
+        <select id="ms" aria-label="Status"><option value="" data-i18n>All statuses</option>{% for v in statuses %}<option value="{{v}}" data-i18n>{{v}}</option>{% endfor %}</select></div>
+      <p class="count" id="mine-count"></p>
+      <div id="mine-list" class="issue-grid"></div>
+      <button class="btn more" id="mine-more" hidden data-i18n>Load more</button>
+    </section>
+
+    <section id="queue" hidden>
+      <div class="page-head"><div><h1 data-i18n>My queue</h1><p id="queue-sub"></p></div>
+        <label class="search"><span data-icon="search"></span><input id="sq" type="search" placeholder="Search issues or enter a ticket ID" data-i18n-ph aria-label="Search"></label></div>
+      <div class="kpis six" id="queue-tabs"></div>
+      <div id="queue-list" class="issue-grid"></div>
+      <nav class="pager" id="queue-pager" aria-label="Pages"></nav>
+    </section>
+
+    <section id="manage" hidden>
+      <div class="page-head"><div><h1 data-i18n>Manage campus issues</h1><p class="count" id="a-count"></p></div>
+        <a class="btn primary" id="export" href="/api/export.csv" download><span data-icon="download"></span><span data-i18n>Export CSV</span></a></div>
+      <div class="kpis five" id="a-kpis"></div>
+      <div id="a-alerts"></div>
+      <div class="toolbar">
+        <label class="search"><span data-icon="search"></span><input id="aq" type="search" placeholder="Search issues or enter a ticket ID" data-i18n-ph aria-label="Search by title or ticket ID"></label>
+        <select id="as" aria-label="Status"><option value="" data-i18n>All statuses</option>{% for v in statuses %}<option value="{{v}}" data-i18n>{{v}}</option>{% endfor %}</select>
+        <select id="ac" aria-label="Category"><option value="" data-i18n>All categories</option>{% for v in categories %}<option value="{{v}}" data-i18n>{{v}}</option>{% endfor %}</select>
+        <select id="ad" aria-label="Department"></select>
+        <select id="ap" aria-label="Priority"><option value="" data-i18n>All priorities</option><option value="critical" data-i18n>Critical</option><option value="high" data-i18n>High</option><option value="medium" data-i18n>Medium</option><option value="low" data-i18n>Low</option></select>
+        <select id="ae" aria-label="Escalation stage"><option value="" data-i18n>All stages</option><option value="1" data-i18n>With Coordinator</option><option value="2" data-i18n>With HOD</option><option value="3" data-i18n>With DN</option><option value="intervention" data-i18n>Needs intervention</option></select>
+        <select id="ao" aria-label="Sort"><option value="priority" data-i18n>Most urgent</option><option value="votes" data-i18n>Most voted</option><option value="new" data-i18n>Newest</option></select>
+        <button class="btn" id="a-clear" data-i18n>Clear filters</button>
+      </div>
+      <div id="a-panel" class="stack"></div>
+      <nav class="pager" id="a-pager" aria-label="Pages"></nav>
+    </section>
+
+    <section id="insights" hidden>
+      <div class="page-head"><div><h1 data-i18n>Insights</h1><p id="range-label"></p></div>
+        <div class="ranges" id="ranges" role="group" aria-label="Date range"><button data-range="7" data-i18n>Last 7 days</button><button data-range="30" class="on" data-i18n>Last 30 days</button><button data-range="90" data-i18n>Last 90 days</button><button data-range="custom" data-i18n>Custom range</button></div></div>
+      <form id="custom" class="toolbar" hidden><label><span data-i18n>From</span><input type="date" id="d-from" required></label><label><span data-i18n>To</span><input type="date" id="d-to" required></label><button class="btn primary" data-i18n>Apply range</button></form>
+      <div id="insights-body"></div>
+    </section>
+
+    <section id="settings" hidden>
+      <div class="page-head"><div><h1 data-i18n>Escalation settings</h1><p>Coordinator → HOD → DN, configured separately for every department.</p></div></div>
+      <div id="settings-body"></div>
+    </section>
+
+    <section id="qr" hidden>
+      <div class="page-head"><div><h1 data-i18n>QR codes</h1><p data-i18n>Stick a code at each spot. Scanning it opens the report form with the location filled in.</p></div></div>
+      <div class="toolbar"><input id="qr-custom" placeholder="Add a custom location" data-i18n-ph maxlength="80" aria-label="Custom location"><button class="btn" id="qr-add" data-i18n>Add</button><button class="btn primary" id="qr-print" data-i18n>Print QR sheet</button></div>
+      <div id="qr-sheet"><div class="qr-grid" id="qr-grid"></div></div>
+    </section>
+  </main>
+</div>
+<dialog id="dlg" aria-label="Issue details"></dialog>
+<div id="toasts" class="toasts" aria-live="polite"></div>
+<div id="tip" class="tip" hidden></div>
+{% for f in ['icons', 'i18n', 'app', 'insights', 'issues', 'detail', 'staff', 'admin'] %}<script defer src="{{ url_for('static', filename=f ~ '.js') }}?v=7"></script>
+{% endfor %}</body>
+</html>

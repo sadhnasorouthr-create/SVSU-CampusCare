@@ -1,0 +1,18 @@
+# One-click deploy on Render: New > Blueprint > pick this repo.
+# The free plan has no persistent disk, so data resets on redeploy. Add the disk below (paid plan) to keep it.
+services:
+  - type: web
+    name: svsu-campuscare
+    runtime: docker
+    healthCheckPath: /healthz
+    envVars:
+      - key: ADMIN_PASSWORD
+        generateValue: true
+      - key: SECRET_KEY
+        generateValue: true
+      - key: COOKIE_SECURE
+        value: "1"
+    # disk:
+    #   name: campuscare-data
+    #   mountPath: /data
+    #   sizeGB: 1
